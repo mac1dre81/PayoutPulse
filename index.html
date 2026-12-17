@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PayoutPulse — Etsy &amp; Print-on-Demand Profit Simulator</title>
+    <meta
+      name="description"
+      content="Free Etsy & Print-on-Demand profit margin calculator. Factor in 6.5% transaction fees, payment processing, Offsite Ads, ROAS, and returns to find your real break-even price."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-name">PayoutPulse</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btnPrint" class="btn btn-ghost">Print / PDF</button>
+          <a href="#pro-vault" class="btn btn-primary">Pro Toolkit — $9</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-band">
+      <div class="container">
+        <section class="hero">
+          <h1>Etsy &amp; POD Profit Margin Simulator</h1>
+          <p class="hero-sub">
+            See your real profit and break-even price after Etsy fees, ads, and refunds.
+          </p>
+          <div class="preset-bar" aria-label="Quick product presets">
+            <button type="button" class="chip active" data-preset="tee">POD Tee ($28)</button>
+            <button type="button" class="chip" data-preset="hoodie">POD Hoodie ($48)</button>
+            <button type="button" class="chip" data-preset="mug">Ceramic Mug ($18.99)</button>
+            <button type="button" class="chip" data-preset="digital">Digital File ($9)</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <main class="container main-content">
+      <section class="workspace-grid">
+        <!-- Left Column: Core Inputs -->
+        <form id="calcForm" class="card inputs-card" autocomplete="off">
+          <div class="card-header">
+            <h2>Product &amp; Costs</h2>
+            <button type="button" id="btnReset" class="link-btn">Reset</button>
+          </div>
+
+          <div class="field-group">
+            <label for="skuName">Product Name</label>
+            <input
+              type="text"
+              id="skuName"
+              value="POD Unisex Tee (Printify / Bella+Canvas 3001)"
+              placeholder="e.g. Retro Cat Hoodie"
+            />
+          </div>
+
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="listPrice">Listing Price ($)</label>
+              <input type="number" id="listPrice" step="0.01" min="0" value="28.00" />
+            </div>
+            <div class="field-group">
+              <label for="shippingCharged">Shipping Charged ($)</label>
+              <input type="number" id="shippingCharged" step="0.01" min="0" value="4.99" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="podBaseCost">POD / Item Cost ($)</label>
+              <input type="number" id="podBaseCost" step="0.01" min="0" value="10.50" />
+            </div>
+            <div class="field-group">
+              <label for="podShippingCost">POD Shipping ($)</label>
+              <input type="number" id="podShippingCost" step="0.01" min="0" value="4.75" />
+            </div>
+          </div>
+
+          <div class="whatif-box">
+            <div class="whatif-head">
+              <label for="discountPct">What-If Sale Discount</label>
+              <span id="discountPctBadge" class="badge-muted">0% off</span>
+            </div>
+            <input type="range" id="discountPct" min="0" max="50" step="1" value="0" />
+            <div class="whatif-quick">
+              <button type="button" class="mini-chip" data-discount="0">No Sale</button>
+              <button type="button" class="mini-chip" data-discount="10">10% Off</button>
+              <button type="button" class="mini-chip" data-discount="15">15% Off</button>
+              <button type="button" class="mini-chip" data-discount="20">20% Off</button>
+              <button type="button" id="btnFreeShipping" class="mini-chip">Free Shipping</button>
+            </div>
+          </div>
+
+          <details class="fee-details">
+            <summary>Ads, Offsite Ads &amp; Returns</summary>
+            <div class="grid-2 fee-grid">
+              <div class="field-group">
+                <label for="adMode">Paid Traffic / Ads</label>
+                <select id="adMode">
+                  <option value="organic">Organic Only ($0)</option>
+                  <option value="roas" selected>Target ROAS (Etsy / Meta)</option>
+                  <option value="fixed">Fixed Ad Spend ($)</option>
+                </select>
+              </div>
+              <div class="field-group" id="roasGroup">
+                <label for="roas">Target ROAS (e.g. 3.0x)</label>
+                <input type="number" id="roas" step="0.1" min="0.1" value="3.0" />
+              </div>
+              <div class="field-group hidden" id="fixedAdGroup">
+                <label for="fixedAdSpend">Ad Spend / Order ($)</label>
+                <input type="number" id="fixedAdSpend" step="0.01" min="0" value="5.00" />
+              </div>
+              <div class="field-group">
+                <label for="offsiteAdsPct">Etsy Offsite Ads</label>
+                <select id="offsiteAdsPct">
+                  <option value="0" selected>None (0%)</option>
+                  <option value="15">Under $10k/yr (15%)</option>
+                  <option value="12">Over $10k/yr (12%)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="returnRatePct">Return Rate (%)</label>
+                <input type="number" id="returnRatePct" step="0.5" min="0" max="90" value="3.0" />
+              </div>
+              <div class="field-group">
+                <label for="packagingCost">Packaging / Extras ($)</label>
+                <input type="number" id="packagingCost" step="0.01" min="0" value="0.00" />
+              </div>
+            </div>
+          </details>
+
+          <details class="fee-details">
+            <summary>Etsy Fee Settings &amp; Monthly Goal</summary>
+            <div class="grid-2 fee-grid">
+              <div class="field-group">
+                <label for="shopRegion">Shop Region</label>
+                <select id="shopRegion">
+                  <option value="us" selected>United States (3% + $0.25)</option>
+                  <option value="uk">United Kingdom (4% + £0.20 + 0.32%)</option>
+                  <option value="ca">Canada (3% + $0.25)</option>
+                  <option value="au">Australia (3% + $0.25)</option>
+                  <option value="eu">European Union (4% + €0.30 + 0.4%)</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="monthlyGoal">Monthly Profit Goal ($)</label>
+                <input type="number" id="monthlyGoal" step="100" min="50" value="1000" />
+              </div>
+              <div class="field-group">
+                <label for="listingFee">Listing Fee ($)</label>
+                <input type="number" id="listingFee" step="0.01" min="0" value="0.20" />
+              </div>
+              <div class="field-group">
+                <label for="transactionPct">Transaction Fee (%)</label>
+                <input type="number" id="transactionPct" step="0.1" min="0" value="6.5" />
+              </div>
+              <div class="field-group">
+                <label for="paymentPct">Payment Processing (%)</label>
+                <input type="number" id="paymentPct" step="0.1" min="0" value="3.0" />
+              </div>
+              <div class="field-group">
+                <label for="paymentFixed">Payment Fixed ($)</label>
+                <input type="number" id="paymentFixed" step="0.01" min="0" value="0.25" />
+              </div>
+              <div class="field-group">
+                <label for="regulatoryPct">Regulatory Fee (%)</label>
+                <input type="number" id="regulatoryPct" step="0.1" min="0" value="0.0" />
+              </div>
+              <div class="field-group">
+                <label for="targetMarginPct">Target Margin (%)</label>
+                <input type="number" id="targetMarginPct" step="1" min="1" max="80" value="25" />
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <!-- Right Column: Diagnosis & Breakdown -->
+        <div class="results-col">
+          <div class="card kpi-card">
+            <div class="kpi-hero">
+              <div class="kpi-top">
+                <div>
+                  <span class="eyebrow">Net Profit / Order</span>
+                  <div id="outNetProfit" class="kpi-big">$0.00</div>
+                </div>
+                <span id="outStatusBadge" class="status-pill status-healthy">Healthy</span>
+              </div>
+
+              <div class="kpi-metrics">
+                <div class="metric-box">
+                  <span class="metric-label">Net Margin</span>
+                  <strong id="outNetMargin">0.0%</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Break-Even Price</span>
+                  <strong id="outBreakEvenPrice">$0.00</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Break-Even ROAS</span>
+                  <strong id="outBreakEvenRoas">0.0x</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-body">
+              <div id="outAdvice" class="advice-banner">
+                Adjust your inputs to see pricing recommendations.
+              </div>
+
+              <!-- Waterfall Bar -->
+              <div class="bar-section">
+                <div class="bar-header">
+                  <span>Revenue split (<strong id="outGross">$0.00</strong>)</span>
+                  <span id="outTargetPriceHint" class="muted-small"></span>
+                </div>
+                <div class="stacked-bar" aria-label="Revenue breakdown bar">
+                  <div id="segCogs" class="seg seg-cogs" title="COGS & Shipping"></div>
+                  <div id="segFees" class="seg seg-fees" title="Etsy Fees"></div>
+                  <div id="segAds" class="seg seg-ads" title="Ad Spend"></div>
+                  <div id="segReturns" class="seg seg-returns" title="Return Reserve"></div>
+                  <div id="segProfit" class="seg seg-profit" title="Net Profit"></div>
+                </div>
+                <div class="bar-legend">
+                  <span><i class="dot dot-cogs"></i>COGS</span>
+                  <span><i class="dot dot-fees"></i>Fees</span>
+                  <span><i class="dot dot-ads"></i>Ads</span>
+                  <span><i class="dot dot-returns"></i>Returns</span>
+                  <span><i class="dot dot-profit"></i>Profit</span>
+                </div>
+              </div>
+
+              <div class="insight-strip">
+                <div id="outGoalHint" class="insight-line"></div>
+                <div id="outBundleHint" class="insight-line"></div>
+              </div>
+
+              <!-- Collapsible Line-item Breakdown -->
+              <details class="breakdown-details">
+                <summary>View itemized fee breakdown</summary>
+                <table class="breakdown-table">
+                  <tbody>
+                    <tr>
+                      <td>Buyer Pays (Item + Shipping)</td>
+                      <td id="rowGross" class="num">$0.00</td>
+                    </tr>
+                    <tr>
+                      <td>POD / Product + Shipping + Packaging</td>
+                      <td id="rowCogs" class="num neg">-$0.00</td>
+                    </tr>
+                    <tr>
+                      <td>Etsy Listing + 6.5% Tx + Payment Fees</td>
+                      <td id="rowBaseFees" class="num neg">-$0.00</td>
+                    </tr>
+                    <tr id="rowOffsiteWrap" class="hidden">
+                      <td>Etsy Offsite Ads Fee</td>
+                      <td id="rowOffsite" class="num neg">-$0.00</td>
+                    </tr>
+                    <tr>
+                      <td>Ad Spend (Etsy / Meta)</td>
+                      <td id="rowAds" class="num neg">-$0.00</td>
+                    </tr>
+                    <tr>
+                      <td>Refund / Return Reserve</td>
+                      <td id="rowReturns" class="num neg">-$0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                      <td>Net Profit per Order</td>
+                      <td id="rowProfit" class="num">$0.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </details>
+
+              <div class="card-actions">
+                <button type="button" id="btnSaveSku" class="btn btn-secondary">
+                  + Save SKU to Compare
+                </button>
+                <button type="button" id="btnCopySummary" class="btn btn-ghost">Copy Summary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved SKUs Table (auto-hidden until 1+ SKU is saved) -->
+      <section id="skuSection" class="card sku-section hidden">
+        <div class="card-header">
+          <div>
+            <h2>Saved SKU Comparison</h2>
+            <p class="muted-small">Saved locally in your browser.</p>
+          </div>
+          <div class="sku-actions">
+            <button type="button" id="btnExportCsv" class="btn btn-secondary">
+              Export CSV (Pro)
+            </button>
+            <button type="button" id="btnClearSkus" class="link-btn">Clear all</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="sku-table">
+            <thead>
+              <tr>
+                <th>SKU / Product</th>
+                <th class="num">Price + Ship</th>
+                <th class="num">COGS</th>
+                <th class="num">Etsy Fees</th>
+                <th class="num">Ad Spend</th>
+                <th class="num">Net Profit</th>
+                <th class="num">Margin</th>
+                <th class="num">Break-Even</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="skuTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Monetization / Pro Vault Section -->
+      <section id="pro-vault" class="card pro-card">
+        <div class="pro-content">
+          <span class="pill pill-accent">One-Time $9 · Lifetime Access</span>
+          <h2>PayoutPulse Pro Seller Toolkit</h2>
+          <p>
+            Price your entire Etsy &amp; POD catalog with the downloadable Seller Playbook, POD
+            Category Margin Benchmarks, and 50-SKU CSV Profit Tracker.
+          </p>
+        </div>
+        <div class="pro-cta-box">
+          <a id="checkoutBtn" href="#pro-vault" class="btn btn-primary btn-lg">
+            Unlock Pro Vault — $9
+          </a>
+          <p id="checkoutNote" class="muted-small">Instant digital download · No subscription</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>PayoutPulse · Etsy &amp; POD Profit Simulator</span>
+        <span>100% client-side · Zero data leaves your browser</span>
+      </div>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
