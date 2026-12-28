@@ -16,7 +16,7 @@ Companion file to the 18-Pin plan. Pins 1–3 are published. This covers the rem
 
 > Most Etsy sellers don't know how much they actually keep after fees, ads, and returns. This free calculator shows your real net profit and break-even price in seconds — no signup needed.
 
-**Headline / sub-headline numbers are the tool's own output** (checked against `src/calculator.js` on the default POD tee preset: $28 list price, $4.99 shipping charged, $10.50 base cost, $4.75 shipping cost, 3% return reserve, ROAS 3, default Etsy fees). So they are real, not invented.
+**Headline / sub-headline numbers are the tool's own output** (checked against `src/calculator.js` on its default POD tee preset: $28 list price, $4.99 shipping charged, $10.50 base cost, $4.75 shipping cost, 3% return reserve, ROAS 3, default Etsy fees). They are real calculator output, not invented. They describe **what an Etsy seller keeps on one sale** — PayoutPulse itself does not sell tees.
 
 | # | Prompt / look | Headline | Sub-headline | Alt text |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ Companion file to the 18-Pin plan. Pins 1–3 are published. This covers the rem
 
 ## Proof numbers you can put on a Pin (from the calculator)
 
-Default POD tee, $28 list, $4.99 shipping charged, $10.50 base, $4.75 ship cost, 3% returns, ROAS 3, default Etsy fees:
+Default POD tee preset in the calculator — $28 list, $4.99 shipping charged, $10.50 base, $4.75 ship cost, 3% returns, ROAS 3, default Etsy fees. These are the numbers the free tool produces for a seller's own product, not a product we sell:
 
 | Scenario | Net profit / order | Net margin | Break-even item price |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Default POD tee, $28 list, $4.99 shipping charged, $10.50 base, $4.75 ship cost,
 
 Pin #6/#15 ("Free Shipping") can use: *$28 free shipping = −$0.45 per order; you need $28.82 to break even.*
 Pin #5/#17 ("$28 → $2.27") can use the default row.
-Pin #16 ("Break-even") can use: *Break-even price: $23.83 on a $28 tee.*
+Pin #16 ("Break-even") can use: *Break-even price: $23.83 on a $28 sale.*
 
 ## Status tracker
 

@@ -19,7 +19,7 @@ The rule for all of it: the free tool is the offer. Lead with "free, instant, no
 
 **Weeks 1–2 — answer, no links.** Search the sub for these and reply with the math only:
 
-- "Etsy fees on a $28 shirt"
+- "Etsy fees on a $28 sale"
 - "is 20% off killing my profit"
 - "free shipping worth it"
 - "offsite ads 15%"
@@ -30,8 +30,8 @@ The rule for all of it: the free tool is the offer. Lead with "free, instant, no
 > I built a free calculator for exactly this — put your price and costs in and it shows net profit and break-even. [link] (I made it, no signup.)
 
 **Post ideas that are not link-drops (Share Your Stuff thread / value posts):**
-- "I broke down a $28 Etsy tee: $2.27 profit after fees, ads, returns. Here's the math." — text post, link in comments.
-- "Break-even price for a $28 POD tee is $23.83. Most sellers price below it."
+- "I broke down a $28 Etsy sale: $2.27 profit after fees, ads, returns. Here's the math." — text post, link in comments.
+- "Break-even price on a $28 sale is $23.83. Most sellers price below it."
 
 **Do not:** post the same text in both subs the same day; argue with mods; use a brand-new account.
 
@@ -42,11 +42,11 @@ The rule for all of it: the free tool is the offer. Lead with "free, instant, no
 One article per question. Title = the question people type. Link to the calculator at the end.
 
 1. **Etsy's 6.5% Transaction Fee, Explained With Real Numbers** — $28 sale: 6.5% = $1.82; plus 3% + $0.25 payment; plus $0.20 listing. Show the whole waterfall.
-2. **Free Shipping on Etsy: The Real Math** — at $28 with free shipping the tee is **−$0.45**. Break-even is **$28.82**. You need to list at $32.99 to keep the same $2.27.
-3. **Offsite Ads' 15% Fee: When It Eats Your Whole Margin** — the same $28 tee goes to **−$2.53** with 15% Offsite Ads. Break-even rises to **$34.34**.
-4. **What a 20% Etsy Sale Actually Costs You** — 20% off = **−$0.78** per order on the default tee.
-5. **Break-Even Price: The Number Every Etsy Seller Should Know** — $23.83 on a $28 tee; formula + calculator.
-6. **ROAS 3 Isn't Enough: Break-Even ROAS on Etsy** — break-even ROAS is **2.49** on the default tee.
+2. **Free Shipping on Etsy: The Real Math** — at $28 with free shipping the sale is **−$0.45**. Break-even is **$28.82**. You need to list at $32.99 to keep the same $2.27.
+3. **Offsite Ads' 15% Fee: When It Eats Your Whole Margin** — the same $28 sale goes to **−$2.53** with 15% Offsite Ads. Break-even rises to **$34.34**.
+4. **What a 20% Etsy Sale Actually Costs You** — 20% off = **−$0.78** per order on the default calculator preset.
+5. **Break-Even Price: The Number Every Etsy Seller Should Know** — $23.83 on a $28 sale; formula + calculator.
+6. **ROAS 3 Isn't Enough: Break-Even ROAS on Etsy** — break-even ROAS is **2.49** on the default preset.
 
 Each article: 600–900 words, one table, one screenshot of the tool, link at the end ("run your own numbers free — no signup").
 
@@ -57,7 +57,7 @@ Each article: 600–900 words, one table, one screenshot of the tool, link at th
 One post a week, same day. What you shipped, one number, one lesson.
 
 - "Shipped a free Etsy profit calculator. 3 Pinterest Pins live. Outbound clicks: 0 → watching."
-- "A $28 Etsy tee nets $2.27 after fees, ads and returns. Built a free tool so sellers can check their own."
+- "A $28 Etsy sale nets $2.27 after fees, ads and returns. Built a free tool so sellers can check their own."
 - "Pinterest Pin #4 scheduled. 15 to go."
 
 No links in the first post of a thread; link in the reply. Tag nothing.
